@@ -1,17 +1,34 @@
 import { AppShell } from '@mantine/core';
-import useProductsQuery from '@/hooks/useProductsQuery.ts';
+import { Outlet, NavLink as ReactRouterNavLink } from 'react-router';
 import classes from '@/components/AppLayout.module.css';
+import { NavLink } from '@mantine/core';
 
 const AppLayout = () => {
-  const { isLoading, data } = useProductsQuery();
-
   return (
-    <AppShell className={classes.cAppLayout}>
-      isLoading: {isLoading ? 'true' : 'false'}
-      <div></div>
-      {data?.map(({ id, title }) => (
-        <div key={id}>{title}</div>
-      ))}
+    <AppShell
+      className={classes.cAppLayout}
+      padding="md"
+      navbar={{
+        width: 150,
+        breakpoint: 'sm',
+      }}
+    >
+      <AppShell.Navbar>
+        <NavLink to="/" component={ReactRouterNavLink} label="Apps Discovery" />
+        <NavLink
+          to="invenotry"
+          component={ReactRouterNavLink}
+          label="Apps Inventory"
+        />
+        <NavLink
+          to="settings"
+          component={ReactRouterNavLink}
+          label="Settings"
+        />
+      </AppShell.Navbar>
+      <AppShell.Main>
+        <Outlet />
+      </AppShell.Main>
     </AppShell>
   );
 };

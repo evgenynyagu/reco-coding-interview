@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { getApps } from '@/api/apps/requests.ts';
+import { type AppsRequestParams, getApps } from '@/api/apps/requests.ts';
 
-const useAppsQuery = () =>
+const useAppsQuery = ({ appName, category }: AppsRequestParams) =>
   useQuery({
-    queryKey: ['apps'],
-    queryFn: () => getApps(),
+    queryKey: ['apps', appName, category],
+    queryFn: () => getApps({ appName, category, pageNumber: 0, pageSize: 25 }),
     staleTime: 1000 * 60,
   });
 

@@ -9,10 +9,13 @@ type AppsRequestParams = {
   pageSize: 25 | 50;
 };
 
-const getApps = async (): Promise<{ apps: App[]; total: number }> => {
+const getApps = async ({
+  appName = '',
+  category = '',
+}: AppsRequestParams): Promise<{ apps: App[]; total: number }> => {
   const params: AppsRequestParams = {
-    appName: '',
-    category: '',
+    appName,
+    category,
     pageNumber: 0,
     pageSize: 25,
   };
@@ -27,4 +30,5 @@ const getApps = async (): Promise<{ apps: App[]; total: number }> => {
   };
 };
 
+export type { AppsRequestParams };
 export { getApps };

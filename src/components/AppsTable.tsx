@@ -35,7 +35,7 @@ const AppsTable = ({ data }: Props) => {
     });
 
     return sortedData;
-  }, [sorting, sortingOrder]);
+  }, [sorting, sortingOrder, data]);
 
   return (
     <Table.ScrollContainer minWidth={500} maxHeight={'85vh'}>

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Stack, Grid, Loader } from '@mantine/core';
 import AppsTable from '@/components/AppsTable.tsx';
 import AppsFilters from '@/components/AppsFilters.tsx';
@@ -14,7 +14,7 @@ const AppsDiscovery = () => {
     setNameSearchValue,
     setCategorySearchValue,
   } = useFilters();
-  const [pageSize, setPageSize] = useState<PageSize>(50);
+  const [pageSize, setPageSize] = useState<PageSize>(25);
   const [activePage, setActivePage] = useState(1);
   const handlePageSizeChange = useCallback((pageSize: PageSize) => {
     setPageSize(pageSize);
@@ -27,6 +27,10 @@ const AppsDiscovery = () => {
     pageNumber: activePage - 1,
     pageSize,
   });
+
+  useEffect(() => {
+    setActivePage(1);
+  }, [nameSearch, categorySearch]);
 
   if (isError) return <div>Something went wrong</div>;
 

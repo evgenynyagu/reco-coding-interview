@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { Grid, Loader } from '@mantine/core';
+import { useCallback, useState } from 'react';
+import { Stack, Grid, Loader } from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import AppsTable from '@/components/AppsTable.tsx';
 import AppsFilters from '@/components/AppsFilters.tsx';
 import useAppsQuery from '@/hooks/useAppsQuery.ts';
+import Paginator from '@/components/Paginator.tsx';
+import type { PageSize } from '@/api/apps/requests.ts';
 
 const AppsDiscovery = () => {
   const [nameSearchValue, setNameSearchValue] = useState('');
@@ -14,11 +16,19 @@ const AppsDiscovery = () => {
     300,
   );
 
+  const [pageSize, setPageSize] = useState<PageSize>(50);
+  const [activePage, setActivePage] = useState(1);
+
+  const handlePageSizeChange = useCallback((pageSize: PageSize) => {
+    setPageSize(pageSize);
+    setActivePage(1);
+  }, []);
+
   const { isLoading, data, isError } = useAppsQuery({
     appName: debouncedNameSearchValue,
     category: debouncedCategorySearchValue,
-    pageNumber: 0,
-    pageSize: 25,
+    pageNumber: activePage - 1,
+    pageSize,
   });
 
   if (isError) return <div>Something went wrong</div>;
@@ -27,7 +37,16 @@ const AppsDiscovery = () => {
     <Grid>
       <Grid.Col span={10}>
         {data?.apps.length !== 0 ? (
-          <AppsTable data={data?.apps} />
+          <Stack>
+            <AppsTable data={data?.apps} />
+            <Paginator
+              total={data?.total}
+              pageSize={pageSize}
+              activePage={activePage}
+              setPage={setActivePage}
+              setPageSize={handlePageSizeChange}
+            />
+          </Stack>
         ) : isLoading ? (
           <Loader />
         ) : (

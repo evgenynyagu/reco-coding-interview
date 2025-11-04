@@ -36,9 +36,11 @@ const AppsDiscovery = () => {
   return (
     <Grid>
       <Grid.Col span={10}>
-        {data?.apps.length !== 0 ? (
+        {isLoading ? (
+          <Loader />
+        ) : data?.apps.length !== 0 ? (
           <Stack>
-            <AppsTable data={data?.apps} />
+            <AppsTable data={data?.apps ?? []} />
             <Paginator
               total={data?.total}
               pageSize={pageSize}
@@ -47,8 +49,6 @@ const AppsDiscovery = () => {
               setPageSize={handlePageSizeChange}
             />
           </Stack>
-        ) : isLoading ? (
-          <Loader />
         ) : (
           <div>Nothing was found, try to adjust you filters</div>
         )}

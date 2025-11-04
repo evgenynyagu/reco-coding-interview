@@ -14,7 +14,7 @@ const AppsFilters = ({
   onCategoryChange,
 }: Props) => {
   return (
-    <Table>
+    <Table withTableBorder>
       <Table.Thead>
         <Table.Tr>
           <Table.Th>Filters</Table.Th>

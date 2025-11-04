@@ -38,7 +38,7 @@ const AppsTable = ({ data }: Props) => {
   }, [sorting, sortingOrder]);
 
   return (
-    <Table.ScrollContainer minWidth={500} maxHeight={'90vh'}>
+    <Table.ScrollContainer minWidth={500} maxHeight={'85vh'}>
       <Table withTableBorder>
         <Table.Thead>
           <Table.Tr>

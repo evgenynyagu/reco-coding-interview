@@ -18,24 +18,26 @@ const AppLayout = () => {
       }}
     >
       <AppShell.Navbar>
-        <NavLink
-          to="/"
-          component={ReactRouterNavLink}
-          label="Apps Discovery"
-          onClick={toggle}
-        />
-        <NavLink
-          to="invenotry"
-          component={ReactRouterNavLink}
-          label="Apps Inventory"
-          onClick={toggle}
-        />
-        <NavLink
-          to="settings"
-          component={ReactRouterNavLink}
-          label="Settings"
-          onClick={toggle}
-        />
+        <div style={{ paddingBlock: '1rem' }}>
+          <NavLink
+            to="/"
+            component={ReactRouterNavLink}
+            label="Apps Discovery"
+            onClick={toggle}
+          />
+          <NavLink
+            to="invenotry"
+            component={ReactRouterNavLink}
+            label="Apps Inventory"
+            onClick={toggle}
+          />
+          <NavLink
+            to="settings"
+            component={ReactRouterNavLink}
+            label="Settings"
+            onClick={toggle}
+          />
+        </div>
       </AppShell.Navbar>
       <AppShell.Main>
         <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />

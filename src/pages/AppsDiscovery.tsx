@@ -1,32 +1,29 @@
 import { useCallback, useState } from 'react';
 import { Stack, Grid, Loader } from '@mantine/core';
-import { useDebouncedValue } from '@mantine/hooks';
 import AppsTable from '@/components/AppsTable.tsx';
 import AppsFilters from '@/components/AppsFilters.tsx';
 import useAppsQuery from '@/hooks/useAppsQuery.ts';
 import Paginator from '@/components/Paginator.tsx';
 import type { PageSize } from '@/api/apps/requests.ts';
+import useFilters from '@/hooks/useFilters.ts';
 
 const AppsDiscovery = () => {
-  const [nameSearchValue, setNameSearchValue] = useState('');
-  const [debouncedNameSearchValue] = useDebouncedValue(nameSearchValue, 300);
-  const [categorySearchValue, setCategorySearchValue] = useState('');
-  const [debouncedCategorySearchValue] = useDebouncedValue(
-    categorySearchValue,
-    300,
-  );
-
+  const {
+    nameSearch,
+    categorySearch,
+    setNameSearchValue,
+    setCategorySearchValue,
+  } = useFilters();
   const [pageSize, setPageSize] = useState<PageSize>(50);
   const [activePage, setActivePage] = useState(1);
-
   const handlePageSizeChange = useCallback((pageSize: PageSize) => {
     setPageSize(pageSize);
     setActivePage(1);
   }, []);
 
   const { isLoading, data, isError } = useAppsQuery({
-    appName: debouncedNameSearchValue,
-    category: debouncedCategorySearchValue,
+    appName: nameSearch,
+    category: categorySearch,
     pageNumber: activePage - 1,
     pageSize,
   });
@@ -55,9 +52,7 @@ const AppsDiscovery = () => {
       </Grid.Col>
       <Grid.Col span={2}>
         <AppsFilters
-          nameValue={nameSearchValue}
           onNameChange={setNameSearchValue}
-          categoryValue={categorySearchValue}
           onCategoryChange={setCategorySearchValue}
         />
       </Grid.Col>
